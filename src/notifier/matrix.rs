@@ -7,6 +7,7 @@
 
 use std::collections::HashMap;
 use std::time::Duration;
+use uuid::Uuid;
 
 use reqwest::blocking::Client;
 
@@ -42,13 +43,13 @@ impl GenericNotifier for MatrixNotifier {
 
             debug!("will send Matrix notification with message: {}", &message);
 
-            // Generate URL
+            // Generate URL with a unique transaction ID
             // See: https://matrix.org/docs/guides/client-server-api#sending-messages
             let url = format!(
-                "{}_matrix/client/r0/rooms/{}/send/m.room.message?access_token={}",
+                "{}_matrix/client/v3/rooms/{}/send/m.room.message/{}",
                 matrix.homeserver_url.as_str(),
                 matrix.room_id.as_str(),
-                matrix.access_token.as_str()
+                Uuid::new_v4()
             );
 
             // Build message parameters
@@ -60,7 +61,7 @@ impl GenericNotifier for MatrixNotifier {
             params.insert("formatted_body", &message);
 
             // Submit message to Matrix
-            let response = MATRIX_HTTP_CLIENT.post(&url).json(&params).send();
+            let response = MATRIX_HTTP_CLIENT.put(&url).bearer_auth(&matrix.access_token).json(&params).send();
 
             if let Ok(response_inner) = response {
                 if response_inner.status().is_success() != true {
