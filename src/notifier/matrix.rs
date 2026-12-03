@@ -61,7 +61,11 @@ impl GenericNotifier for MatrixNotifier {
             params.insert("formatted_body", &message);
 
             // Submit message to Matrix
-            let response = MATRIX_HTTP_CLIENT.put(&url).bearer_auth(&matrix.access_token).json(&params).send();
+            let response = MATRIX_HTTP_CLIENT
+                .put(&url)
+                .bearer_auth(&matrix.access_token)
+                .json(&params)
+                .send();
 
             if let Ok(response_inner) = response {
                 if response_inner.status().is_success() != true {
