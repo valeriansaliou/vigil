@@ -31,17 +31,17 @@ impl GenericNotifier for GotifyNotifier {
             let mut message = String::new();
 
             if notification.startup == true {
-                message.push_str("This is a startup alert.\n\n");
+                message.push_str("这是一条监控启动通知。\n\n");
             } else if notification.changed == false {
-                message.push_str("This is a reminder.\n\n");
+                message.push_str("这是一条持续告警提醒。\n\n");
             }
 
             message.push_str(&format!(
-                "Status: {}\n",
-                notification.status.as_str().to_uppercase()
+                "状态：{}\n",
+                notification.status.as_zh_str()
             ));
-            message.push_str(&format!("Nodes:\n{}\n", &notification.replicas.join("\n")));
-            message.push_str(&format!("Time: {}", &notification.time));
+            message.push_str(&format!("节点：\n{}\n", &notification.replicas.join("\n")));
+            message.push_str(&format!("时间：{}", &notification.time));
 
             debug!("will send Gotify notification with message: {}", &message);
 

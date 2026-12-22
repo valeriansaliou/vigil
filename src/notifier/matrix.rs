@@ -29,7 +29,7 @@ lazy_static! {
     ];
 }
 
-static MATRIX_MESSAGE_BODY: &'static str = "You received a Vigil alert.";
+static MATRIX_MESSAGE_BODY: &'static str = "您收到一条 Vigil 监控告警。";
 static MATRIX_MESSAGE_TYPE: &'static str = "m.text";
 static MATRIX_MESSAGE_FORMAT: &'static str = "org.matrix.custom.html";
 
@@ -96,18 +96,18 @@ impl GenericNotifier for MatrixNotifier {
 
 fn format_status(notification: &Notification) -> String {
     let msg = if notification.startup == true {
-        "Status started up, as"
+        "监控已启动，当前状态"
     } else if notification.changed == true {
-        "Status changed to"
+        "服务状态已变更为"
     } else {
-        "Status is still"
+        "服务状态仍为"
     };
 
     format!(
-        "<p>{} {}: <em>{}</em>.</p>",
+        "<p>{} {}：<em>{}</em>。</p>",
         notification.status.as_icon(),
         msg,
-        notification.status.as_str().to_uppercase()
+        notification.status.as_zh_str()
     )
 }
 
@@ -123,10 +123,10 @@ fn format_replicas(notification: &Notification) -> String {
         .iter()
         .map(|(service_and_node, count)| {
             format!(
-                "<li><code>{}</code>: {} {}</li>",
+                "<li><code>{}</code>：{} 个 {}</li>",
                 service_and_node,
                 count,
-                notification.status.as_str()
+                notification.status.as_zh_str()
             )
         })
         .collect::<Vec<String>>();
@@ -140,13 +140,13 @@ fn format_replicas(notification: &Notification) -> String {
 
 fn format_status_page(_: &Notification) -> String {
     format!(
-        "<p>Status page: {}</p>",
+        "<p>监控页面：{}</p>",
         APP_CONF.branding.page_url.as_str()
     )
 }
 
 fn format_time(notification: &Notification) -> String {
-    format!("<p>Time: {}</p>", notification.time)
+    format!("<p>时间：{}</p>", notification.time)
 }
 
 fn format_message(notification: &Notification) -> String {

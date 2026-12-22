@@ -38,8 +38,103 @@ pub struct ConfigServer {
     #[serde(default = "defaults::server_mcp_server")]
     pub mcp_server: bool,
 
+    #[serde(default = "defaults::server_timezone_offset")]
+    pub timezone_offset: String,
+
     pub manager_token: String,
     pub reporter_token: String,
+}
+
+impl ConfigServer {
+    pub fn parsed_timezone_offset(&self) -> time::UtcOffset {
+        let configured = self.timezone_offset.trim();
+
+        if configured.is_empty() || configured.eq_ignore_ascii_case("auto") {
+            if let Ok(tz_env) = std::env::var("TZ") {
+                let tz_trimmed = tz_env.trim();
+
+                if !tz_trimmed.is_empty() {
+                    if let Some(offset) = parse_timezone_offset(tz_trimmed) {
+                        return offset;
+                    }
+
+                    warn!(
+                        "invalid TZ environment variable '{}', falling back to +08:00",
+                        tz_trimmed
+                    );
+                }
+            }
+
+            return time::UtcOffset::from_hms(8, 0, 0).unwrap();
+        }
+
+        parse_timezone_offset(configured).unwrap_or_else(|| {
+            warn!(
+                "invalid server.timezone_offset '{}', falling back to +08:00",
+                self.timezone_offset
+            );
+            time::UtcOffset::from_hms(8, 0, 0).unwrap()
+        })
+    }
+}
+
+fn parse_timezone_offset(raw: &str) -> Option<time::UtcOffset> {
+    let trimmed = raw.trim().trim_start_matches(':').trim();
+
+    match trimmed.to_ascii_uppercase().as_str() {
+        "UTC" | "GMT" | "Z" | "ETC/UTC" | "ETC/GMT" | "EUROPE/LONDON" => {
+            return Some(time::UtcOffset::UTC)
+        }
+        "ASIA/SHANGHAI" | "ASIA/CHONGQING" | "ASIA/HARBIN" | "ASIA/HONG_KONG" | "ASIA/TAIPEI"
+        | "ASIA/MACAU" | "ASIA/SINGAPORE" | "ASIA/KUALA_LUMPUR" | "CST" | "CST-8"
+        | "HKT-8" | "SGT-8" | "ETC/GMT-8" => return time::UtcOffset::from_hms(8, 0, 0).ok(),
+        "ASIA/TOKYO" | "ASIA/SEOUL" | "JST" | "JST-9" | "KST-9" | "ETC/GMT-9" => {
+            return time::UtcOffset::from_hms(9, 0, 0).ok()
+        }
+        "ASIA/KOLKATA" | "ASIA/CALCUTTA" | "IST" => {
+            return time::UtcOffset::from_hms(5, 30, 0).ok()
+        }
+        "EUROPE/PARIS" | "EUROPE/BERLIN" | "EUROPE/BUDAPEST" | "CET" => {
+            return time::UtcOffset::from_hms(1, 0, 0).ok()
+        }
+        "AMERICA/NEW_YORK" | "EST" | "EST5" => return time::UtcOffset::from_hms(-5, 0, 0).ok(),
+        "AMERICA/LOS_ANGELES" | "PST" | "PST8" => return time::UtcOffset::from_hms(-8, 0, 0).ok(),
+        _ => {}
+    }
+
+    let s = trimmed
+        .strip_prefix("UTC")
+        .or_else(|| trimmed.strip_prefix("utc"))
+        .or_else(|| trimmed.strip_prefix("GMT"))
+        .or_else(|| trimmed.strip_prefix("gmt"))
+        .unwrap_or(trimmed)
+        .trim();
+
+    if s.is_empty() {
+        return Some(time::UtcOffset::UTC);
+    }
+
+    let (sign, rest) = if let Some(r) = s.strip_prefix('+') {
+        (1i8, r)
+    } else if let Some(r) = s.strip_prefix('-') {
+        (-1i8, r)
+    } else {
+        (1i8, s)
+    };
+
+    let (hours, minutes): (i8, i8) = if let Some((h_str, m_str)) = rest.split_once(':') {
+        (h_str.parse().ok()?, m_str.parse().ok()?)
+    } else if rest.is_ascii() && rest.len() == 4 {
+        (rest[0..2].parse().ok()?, rest[2..4].parse().ok()?)
+    } else {
+        (rest.parse().ok()?, 0)
+    };
+
+    if hours < 0 || minutes < 0 || hours > 23 || minutes > 59 {
+        return None;
+    }
+
+    time::UtcOffset::from_hms(sign * hours, sign * minutes, 0).ok()
 }
 
 #[derive(Deserialize)]

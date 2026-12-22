@@ -14,7 +14,7 @@ lazy_static! {
         announcements: Vec::new(),
     }));
     pub static ref DATE_NOW_FORMATTER: Vec<FormatItem<'static>> = time::format_description::parse(
-        "[day padding:none] [month repr:short] [year], \
+        "[year]年[month padding:none]月[day padding:none]日 \
         [hour]:[minute]:[second] UTC[offset_hour sign:mandatory]:[offset_minute]"
     )
     .expect("invalid time format");

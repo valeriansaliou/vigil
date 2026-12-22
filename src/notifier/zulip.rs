@@ -36,35 +36,35 @@ struct ZulipPayload<'a> {
 impl GenericNotifier for ZulipNotifier {
     fn attempt(notify: &ConfigNotify, notification: &Notification) -> Result<(), bool> {
         if let Some(ref zulip) = notify.zulip {
-            let status_label = format!("{:?}", notification.status);
+            let status_label = notification.status.as_zh_str();
 
             let status_text = match notification.status {
-                Status::Dead => " *dead* :boom:",
-                Status::Healthy => " *healthy* :check_mark:",
-                Status::Sick => " *sick* :sick:",
-                Status::Partial => " *partial* :warning:",
+                Status::Dead => " *故障（离线）* :boom:",
+                Status::Healthy => " *正常* :check_mark:",
+                Status::Sick => " *异常（高负载）* :sick:",
+                Status::Partial => " *部分降级* :warning:",
             };
 
             // Build message
             let mut message_text = if notification.startup == true {
-                format!("Status started up, as: {}.", status_text)
+                format!("监控已启动，当前状态：{}。", status_text)
             } else if notification.changed {
-                format!("Status changed to: {}.", status_text)
+                format!("服务状态已变更为：{}。", status_text)
             } else {
-                format!("Status is still: {}.", status_text)
+                format!("服务状态仍为：{}。", status_text)
             };
 
             if notification.replicas.len() > 0 {
                 let nodes_label = notification.replicas.join(", ");
-                let nodes_label_titled = format!("\n **Nodes**: *{}*.", nodes_label);
+                let nodes_label_titled = format!("\n **节点**：*{}*。", nodes_label);
 
                 message_text.push_str(&nodes_label_titled);
             }
 
-            message_text.push_str(&format!("\n **Status**: {}", &status_label));
-            message_text.push_str(&format!("\n **Time**: {}", &notification.time));
+            message_text.push_str(&format!("\n **状态**：{}", status_label));
+            message_text.push_str(&format!("\n **时间**：{}", &notification.time));
             message_text.push_str(&format!(
-                "\n **Page**: {}",
+                "\n **监控页面**：{}",
                 &APP_CONF.branding.page_url.as_str()
             ));
 
@@ -72,7 +72,7 @@ impl GenericNotifier for ZulipNotifier {
             let payload = ZulipPayload {
                 type_: "stream",
                 to: &zulip.channel,
-                topic: "Vigil status",
+                topic: "Vigil 状态监控",
                 content: &message_text,
             };
 

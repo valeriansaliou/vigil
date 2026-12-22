@@ -52,7 +52,7 @@ use crate::notifier::webhook::WebHookNotifier;
 
 lazy_static! {
     static ref TIME_NOW_FORMATTER: Vec<FormatItem<'static>> = time::format_description::parse(
-        "[hour]:[minute]:[second] UTC[offset_hour sign:mandatory]:[offset_minute]"
+        "[year]-[month]-[day] [hour]:[minute]:[second] UTC[offset_hour sign:mandatory]:[offset_minute]"
     )
     .expect("invalid time format");
 }
@@ -381,6 +381,7 @@ fn scan_and_bump_states() -> Option<BumpedStates> {
 
 fn time_now_as_string() -> String {
     time::OffsetDateTime::now_utc()
+        .to_offset(APP_CONF.server.parsed_timezone_offset())
         .format(&TIME_NOW_FORMATTER)
         .unwrap_or("?".to_string())
 }

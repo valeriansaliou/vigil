@@ -24,17 +24,17 @@ impl GenericNotifier for XMPPNotifier {
             let mut message = String::new();
 
             if notification.startup == true {
-                message.push_str("Startup alert for: ");
+                message.push_str("监控启动通知：");
             } else if notification.changed == false {
-                message.push_str("Reminder for: ");
+                message.push_str("持续告警提醒：");
             }
 
             message.push_str(&format!("{}\n", APP_CONF.branding.page_title));
             message.push_str("\n");
-            message.push_str(&format!("Status: {:?}\n", notification.status));
-            message.push_str(&format!("Nodes: {}\n", &notification.replicas.join(", ")));
-            message.push_str(&format!("Time: {}\n", &notification.time));
-            message.push_str(&format!("URL: {}", APP_CONF.branding.page_url.as_str()));
+            message.push_str(&format!("状态：{}\n", notification.status.as_zh_str()));
+            message.push_str(&format!("节点：{}\n", &notification.replicas.join(", ")));
+            message.push_str(&format!("时间：{}\n", &notification.time));
+            message.push_str(&format!("链接：{}", APP_CONF.branding.page_url.as_str()));
 
             debug!("will send XMPP notification with message: {}", &message);
 

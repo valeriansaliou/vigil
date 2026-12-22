@@ -29,23 +29,23 @@
 }
 
 .font-sans-light {
-  font-family: "Vigil Open Sans Light", sans-serif;
+  font-family: "Vigil Open Sans Light", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 
 .font-sans-regular {
-  font-family: "Vigil Open Sans Regular", sans-serif;
+  font-family: "Vigil Open Sans Regular", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 
 .font-sans-semibold {
-  font-family: "Vigil Open Sans Semibold", sans-serif;
+  font-family: "Vigil Open Sans Semibold", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 
 .font-sans-bold {
-  font-family: "Vigil Open Sans Bold", sans-serif;
+  font-family: "Vigil Open Sans Bold", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 
 body {
-  font-family: "Vigil Open Sans Regular", sans-serif;
+  font-family: "Vigil Open Sans Regular", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   font-size: 14px;
   background: #F7F8FA !important;
   color: rgba(0, 0, 0, 0.95);

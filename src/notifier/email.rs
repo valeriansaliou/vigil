@@ -28,30 +28,30 @@ impl GenericNotifier for EmailNotifier {
 
             if notification.startup == true {
                 message.push_str(&format!(
-                    "Status startup alert from: {}\n",
+                    "状态监控启动通知，来自：{}\n",
                     APP_CONF.branding.page_title
                 ));
             } else if notification.changed == true {
                 message.push_str(&format!(
-                    "Status change report from: {}\n",
+                    "服务状态变更报告，来自：{}\n",
                     APP_CONF.branding.page_title
                 ));
             } else {
                 message.push_str(&format!(
-                    "Status unchanged reminder from: {}\n",
+                    "服务状态持续告警提醒，来自：{}\n",
                     APP_CONF.branding.page_title
                 ));
             }
 
             message.push_str("\n--\n");
-            message.push_str(&format!("Status: {:?}\n", notification.status));
-            message.push_str(&format!("Nodes: {}\n", &nodes_label));
-            message.push_str(&format!("Time: {}\n", &notification.time));
-            message.push_str(&format!("URL: {}", APP_CONF.branding.page_url.as_str()));
+            message.push_str(&format!("状态：{}\n", notification.status.as_zh_str()));
+            message.push_str(&format!("节点：{}\n", &nodes_label));
+            message.push_str(&format!("时间：{}\n", &notification.time));
+            message.push_str(&format!("链接：{}", APP_CONF.branding.page_url.as_str()));
 
             message.push_str("\n--\n");
             message.push_str("\n");
-            message.push_str("To unsubscribe, please edit your status page configuration.");
+            message.push_str("如需退订告警通知，请修改您的状态页配置文件。");
 
             debug!("will send email notification with message: {}", &message);
 
@@ -66,11 +66,11 @@ impl GenericNotifier for EmailNotifier {
                     email_config.from.parse::<Address>().or(Err(true))?,
                 ))
                 .subject(if nodes_label.is_empty() {
-                    notification.status.as_str().to_uppercase()
+                    notification.status.as_zh_str().to_string()
                 } else {
                     format!(
                         "{} | {}",
-                        notification.status.as_str().to_uppercase(),
+                        notification.status.as_zh_str(),
                         &nodes_label
                     )
                 })

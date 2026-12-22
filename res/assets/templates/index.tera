@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en" dir="ltr">
+<html lang="zh-CN" dir="ltr">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,17 +35,17 @@
           <a href="/" class="logo">
             <img src="{{ config.logo_url | escape }}" alt="" />
 
-            <span class="logo-label font-sans-semibold">Status</span>
+            <span class="logo-label font-sans-semibold">服务状态</span>
           </a>
 
           <nav>
             <ul>
               <li>
-                <a href="{{ config.support_url | escape }}" style="background-color: {{ config.logo_color | escape }};" class="nav-support font-sans-semibold">Contact support</a>
+                <a href="{{ config.support_url | escape }}" style="background-color: {{ config.logo_color | escape }};" class="nav-support font-sans-semibold">联系支持</a>
               </li>
 
               <li>
-                <a href="{{ config.website_url | escape }}" target="_blank" class="nav-website font-sans-bold">Go to website</a>
+                <a href="{{ config.website_url | escape }}" target="_blank" class="nav-website font-sans-bold">访问官网</a>
               </li>
             </ul>
           </nav>
@@ -59,13 +59,13 @@
       <div class="wrapper">
         <h1 class="font-sans-semibold">
           {% if states.status == "dead" %}
-            Partial service outage ongoing
+            部分服务正在发生中断
           {% elif states.status == "sick" %}
-            Minor service slowdown ongoing
+            部分服务当前响应较慢
           {% elif states.status == "partial" %}
-            Some services are partially degraded
+            部分服务当前处于降级状态
           {% else %}
-            All systems report as healthy
+            所有系统运行正常
           {% endif %}
         </h1>
 
@@ -73,9 +73,9 @@
 
         <h4 class="font-sans-light">
           {% if states.date %}
-            refreshed {{ states.date | escape }}
+            更新于 {{ states.date | escape }}
           {% else %}
-            not yet refreshed
+            尚未刷新
           {% endif %}
         </h4>
       </div>
@@ -90,30 +90,30 @@
         <div class="general-inner">
           <h2 class="font-sans-bold">
             {% if states.status == "dead" %}
-              Looks like some services are not working.
+              部分服务当前似乎无法正常工作。
             {% elif states.status == "sick" %}
-              Looks like services are under high load.
+              服务当前似乎处于高负载状态。
             {% elif states.status == "partial" %}
-              Looks like some services are running with reduced capacity.
+              部分服务当前正以降低的容量运行。
             {% else %}
-              Looks like everything is operating normally.
+              所有服务目前均运行正常。
             {% endif %}
           </h2>
 
-          <p class="font-sans-semibold">This status page automatically monitors our systems and alerts if something is not working as expected.</p>
+          <p class="font-sans-semibold">此状态页面会自动监控我们的系统，并在出现异常时发出告警。</p>
 
           <p class="font-sans-regular">
             {% if states.status == "dead" %}
-              Our team has been notified of the issue. If the outage persists,
+              我们的团队已收到该问题通知。如果中断持续，
             {% elif states.status == "sick" %}
-              Services are slower than usual at the moment. If you are encountering an issue,
+              当前服务响应比平时更慢。如果您遇到问题，
             {% elif states.status == "partial" %}
-              Some service nodes are running at reduced availability. If you are encountering an issue,
+              部分服务节点当前可用性降低。如果您遇到问题，
             {% else %}
-              All systems are healthy at the moment. If you are encountering an issue,
+              目前所有系统均处于健康状态。如果您遇到问题，
             {% endif %}
 
-            please <a href="{{ config.support_url | escape }}" class="font-sans-semibold">contact our support</a>.
+            请<a href="{{ config.support_url | escape }}" class="font-sans-semibold">联系技术支持</a>。
           </p>
         </div>
       </section>
@@ -121,7 +121,7 @@
       {% if announcements | length > 0 %}
         <section class="announcement alert-announce-background-before">
           <div class="announcement-label">
-            <span class="announcement-badge alert-announce-background font-sans-semibold">Announcement</span>
+            <span class="announcement-badge alert-announce-background font-sans-semibold">公告</span>
           </div>
 
           <div class="announcement-inner">
@@ -131,7 +131,7 @@
                 <p class="font-sans-regular">{{ announcement.text | escape | linebreaksbr }}</p>
 
                 {% if announcement.date %}
-                  <time class="font-sans-regular">Published on {{ announcement.date | escape }}</time>
+                  <time class="font-sans-regular">发布于 {{ announcement.date | escape }}</time>
                 {% endif %}
               </div>
             {% endfor %}
@@ -164,23 +164,23 @@
                           <span class="tooltip-value-text">
                             <span class="tooltip-main font-sans-semibold">
                               {% if replica.status == "dead" %}
-                                This replica reports as dead.
+                                此副本当前状态：故障（离线）
                               {% elif replica.status == "sick" %}
-                                This replica reports as sick.
+                                此副本当前状态：异常（高负载）
                               {% else %}
-                                This replica reports as healthy.
+                                此副本当前状态：健康
                               {% endif %}
                             </span>
 
                             <span class="tooltip-label font-sans-light">
                               {% if node.mode == "local" %}
-                                Checked via a local probe (internal).
+                                通过本地探针（内部）检测
                               {% elif node.mode == "script" %}
-                                Checked via a script probe.
+                                通过脚本探针检测
                               {% elif node.mode == "push" %}
-                                Checked via a push probe (Reporter).
+                                通过推送探针（Reporter）检测
                               {% else %}
-                                Checked via a poll probe (HTTP, SSH, TCP or ICMP).
+                                通过轮询探针（HTTP、SSH、TCP 或 ICMP）检测
                               {% endif %}
                             </span>
                           </span>
@@ -193,23 +193,23 @@
                             <span class="tooltip-value-details">
                               {% if replica.metrics.system %}
                                 <span class="tooltip-detail font-sans-regular">
-                                  <span class="tooltip-detail-label font-sans-semibold">Load</span>: {{ replica.metrics.system.cpu }}%
+                                  <span class="tooltip-detail-label font-sans-semibold">负载</span>: {{ replica.metrics.system.cpu }}%
                                 </span>
 
                                 <span class="tooltip-detail font-sans-regular">
-                                  <span class="tooltip-detail-label font-sans-semibold">Memory</span>: {{ replica.metrics.system.ram }}%
+                                  <span class="tooltip-detail-label font-sans-semibold">内存</span>: {{ replica.metrics.system.ram }}%
                                 </span>
                               {% endif %}
 
                               {% if replica.metrics.latency or replica.metrics.latency == 0 %}
                                 <span class="tooltip-detail font-sans-regular">
-                                  <span class="tooltip-detail-label font-sans-semibold">Latency</span>: {{ replica.metrics.latency }}ms
+                                  <span class="tooltip-detail-label font-sans-semibold">延迟</span>: {{ replica.metrics.latency }}ms
                                 </span>
                               {% endif %}
 
                               {% if replica.metrics.rabbitmq %}
                                 <span class="tooltip-detail font-sans-regular">
-                                  <span class="tooltip-detail-label font-sans-semibold">Queue</span>: {{ replica.metrics.rabbitmq.queue_ready }}R {{ replica.metrics.rabbitmq.queue_nack }}N
+                                  <span class="tooltip-detail-label font-sans-semibold">队列</span>: {{ replica.metrics.rabbitmq.queue_ready }}R {{ replica.metrics.rabbitmq.queue_nack }}N
                                 </span>
                               {% endif %}
                             </span>
@@ -238,7 +238,7 @@
 
     <footer class="wrapper">
       <p class="font-sans-semibold">© {{ environment.year }} {{ config.company_name | escape }}</p>
-      <p class="font-sans-regular">This status page is powered by <a href="https://github.com/valeriansaliou/vigil" target="_blank" class="font-sans-semibold">Vigil</a>.</p>
+      <p class="font-sans-regular">本状态页面由 <a href="https://github.com/valeriansaliou/vigil" target="_blank" class="font-sans-semibold">Vigil</a> 强力驱动。</p>
     </footer>
   </body>
 </html>

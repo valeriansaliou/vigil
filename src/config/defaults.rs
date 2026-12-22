@@ -25,12 +25,16 @@ pub fn server_mcp_server() -> bool {
     false
 }
 
+pub fn server_timezone_offset() -> String {
+    "auto".to_string()
+}
+
 pub fn assets_path() -> PathBuf {
     PathBuf::from("./res/assets/")
 }
 
 pub fn branding_page_title() -> String {
-    "Status Page".to_string()
+    "服务状态监控".to_string()
 }
 
 pub fn metrics_poll_interval() -> u64 {

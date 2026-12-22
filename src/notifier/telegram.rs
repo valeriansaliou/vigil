@@ -47,33 +47,34 @@ impl GenericNotifier for TelegramNotifier {
             // Build message
             let mut message = if notification.startup == true {
                 format!(
-                    "{} Status started up, as: *{}*.\n",
+                    "{} 监控已启动，当前状态：*{}*。\n",
                     notification.status.as_icon(),
-                    notification.status.as_str().to_uppercase()
+                    notification.status.as_zh_str()
                 )
             } else if notification.changed == true {
                 format!(
-                    "{} Status changed to: *{}*.\n",
+                    "{} 服务状态已变更为：*{}*。\n",
                     notification.status.as_icon(),
-                    notification.status.as_str().to_uppercase()
+                    notification.status.as_zh_str()
                 )
             } else {
                 format!(
-                    "{} Status is still: *{}*.\n",
+                    "{} 服务状态仍为：*{}*。\n",
                     notification.status.as_icon(),
-                    notification.status.as_str().to_uppercase()
+                    notification.status.as_zh_str()
                 )
             };
 
             let nodes_list_text = notification
                 .replicas
                 .iter()
-                .map(|replica| format!("- `{}`: {}", replica, notification.status.as_str()))
+                .map(|replica| format!("- `{}`: {}", replica, notification.status.as_zh_str()))
                 .collect::<Vec<String>>()
                 .join("\n");
 
             message.push_str(&nodes_list_text);
-            message.push_str(&format!("\nLink: {}", APP_CONF.branding.page_url.as_str()));
+            message.push_str(&format!("\n时间：{}", &notification.time));
+            message.push_str(&format!("\n链接：{}", APP_CONF.branding.page_url.as_str()));
 
             debug!("will send Telegram notification with message: {}", &message);
 

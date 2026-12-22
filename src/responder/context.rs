@@ -67,7 +67,9 @@ impl ImageMime {
 impl Default for IndexContextEnvironment {
     fn default() -> Self {
         IndexContextEnvironment {
-            year: time::OffsetDateTime::now_utc().year() as u16,
+            year: time::OffsetDateTime::now_utc()
+                .to_offset(APP_CONF.server.parsed_timezone_offset())
+                .year() as u16,
         }
     }
 }

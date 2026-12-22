@@ -230,6 +230,7 @@ pub async fn manager_announcement_insert(
 
             date: Some(
                 time::OffsetDateTime::now_utc()
+                    .to_offset(APP_CONF.server.parsed_timezone_offset())
                     .format(&ANNOUNCEMENTS_DATE_NOW_FORMATTER)
                     .unwrap_or("?".to_string()),
             ),

@@ -46,16 +46,16 @@ struct SlackPayloadAttachmentField<'a> {
 impl GenericNotifier for SlackNotifier {
     fn attempt(notify: &ConfigNotify, notification: &Notification) -> Result<(), bool> {
         if let Some(ref slack) = notify.slack {
-            let status_label = format!("{:?}", notification.status);
+            let status_label = notification.status.as_zh_str().to_string();
             let mut nodes_label = String::new();
 
             // Build message
             let message_text = if notification.startup == true {
-                format!("Status started up, as: *{}*.", notification.status.as_str())
+                format!("监控已启动，当前状态：*{}*。", notification.status.as_zh_str())
             } else if notification.changed == true {
-                format!("Status changed to: *{}*.", notification.status.as_str())
+                format!("服务状态已变更为：*{}*。", notification.status.as_zh_str())
             } else {
-                format!("Status is still: *{}*.", notification.status.as_str())
+                format!("服务状态仍为：*{}*。", notification.status.as_zh_str())
             };
 
             let payload_text = if slack.mention_channel == true {
@@ -80,32 +80,32 @@ impl GenericNotifier for SlackNotifier {
             if notification.replicas.len() > 0 {
                 nodes_label.push_str(&notification.replicas.join(", "));
 
-                let nodes_label_titled = format!(" Nodes: *{}*.", nodes_label);
+                let nodes_label_titled = format!(" 节点：*{}*。", nodes_label);
 
                 payload.text.push_str(&nodes_label_titled);
                 attachment.fallback.push_str(&nodes_label_titled);
 
                 attachment.fields.push(SlackPayloadAttachmentField {
-                    title: "Nodes",
+                    title: "节点",
                     value: &nodes_label,
                     short: false,
                 });
             }
 
             attachment.fields.push(SlackPayloadAttachmentField {
-                title: "Status",
+                title: "状态",
                 value: &status_label,
                 short: true,
             });
 
             attachment.fields.push(SlackPayloadAttachmentField {
-                title: "Time",
+                title: "时间",
                 value: &notification.time,
                 short: true,
             });
 
             attachment.fields.push(SlackPayloadAttachmentField {
-                title: "Monitor Page",
+                title: "监控页面",
                 value: APP_CONF.branding.page_url.as_str(),
                 short: false,
             });

@@ -40,25 +40,25 @@ impl GenericNotifier for WebExNotifier {
 
             if notification.startup == true {
                 message.push_str(&format!(
-                    "Status startup alert from: {}\n",
+                    "状态监控启动通知，来自：{}\n",
                     APP_CONF.branding.page_title
                 ));
             } else if notification.changed == true {
                 message.push_str(&format!(
-                    "Status change report from: {}\n",
+                    "服务状态变更报告，来自：{}\n",
                     APP_CONF.branding.page_title
                 ));
             } else {
                 message.push_str(&format!(
-                    "Status unchanged reminder from: {}\n",
+                    "服务状态持续告警提醒，来自：{}\n",
                     APP_CONF.branding.page_title
                 ));
             }
 
-            message.push_str(&format!("Status: {:?}\n", notification.status));
-            message.push_str(&format!("Nodes: {}\n", &nodes_label));
-            message.push_str(&format!("Time: {}\n", &notification.time));
-            message.push_str(&format!("URL: {}", APP_CONF.branding.page_url.as_str()));
+            message.push_str(&format!("状态：{}\n", notification.status.as_zh_str()));
+            message.push_str(&format!("节点：{}\n", &nodes_label));
+            message.push_str(&format!("时间：{}\n", &notification.time));
+            message.push_str(&format!("链接：{}", APP_CONF.branding.page_url.as_str()));
 
             // Build paylaod
             let payload = WebExPayload {

@@ -34,27 +34,30 @@ impl GenericNotifier for TwilioNotifier {
             let mut message = String::new();
 
             if notification.startup == true {
-                message.push_str("Startup alert for: ");
+                message.push_str("监控启动通知：");
             } else if notification.changed == false {
-                message.push_str("Reminder for: ");
+                message.push_str("持续告警提醒：");
             }
 
             message.push_str(&format!("{}\n", APP_CONF.branding.page_title));
             message.push_str("\n");
-            message.push_str(&format!("Status: {:?}\n", notification.status));
-            message.push_str(&format!("Nodes: {}\n", &notification.replicas.join(", ")));
-            message.push_str(&format!("Time: {}\n", &notification.time));
+            message.push_str(&format!("状态：{}\n", notification.status.as_zh_str()));
+            message.push_str(&format!("节点：{}\n", &notification.replicas.join(", ")));
+            message.push_str(&format!("时间：{}\n", &notification.time));
 
-            // Trim down message to a maximum length? (most SMS receivers and networks support \
-            //   up to 1600 characters by re-building message segments)
+            // Trim down message to a maximum length? (UTF-8 safe char-boundary truncation)
             if message.len() > TEXT_MESSAGE_MAXIMUM_LENGTH {
                 debug!(
                     "message for Twilio notification is too long, trimming to length: {}",
                     TEXT_MESSAGE_MAXIMUM_LENGTH
                 );
 
-                message
-                    .truncate(TEXT_MESSAGE_MAXIMUM_LENGTH - TEXT_MESSAGE_TRUNCATED_INDICATOR.len());
+                let mut max_bytes =
+                    TEXT_MESSAGE_MAXIMUM_LENGTH - TEXT_MESSAGE_TRUNCATED_INDICATOR.len();
+                while max_bytes > 0 && !message.is_char_boundary(max_bytes) {
+                    max_bytes -= 1;
+                }
+                message.truncate(max_bytes);
 
                 message.push_str(TEXT_MESSAGE_TRUNCATED_INDICATOR);
             }
