@@ -45,7 +45,7 @@ reqwest = { version = "0.12", features = ["native-tls-vendored", "gzip", "blocki
 ping = "0.7"
 ssh2 = "0.9"
 run_script = "0.11"
-lettre = { version = "0.11", features = ["smtp-transport", "native-tls", "hostname", "builder"], default-features = false, optional = true }
+lettre = { version = "0.11.26", features = ["smtp-transport", "native-tls", "hostname", "builder"], default-features = false, optional = true }
 libstrophe = { version = "0.20", optional = true }
 
 [features]
