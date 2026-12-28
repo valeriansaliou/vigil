@@ -57,11 +57,15 @@ pub fn run() {
     //   stateless servers yet. Therefore, for the moment, Vigil behaves as a \
     //   stateful MCP server for wide compatibility. This may be changed to \
     //   stateless mode and 'NeverSessionManager' in the future.
+    // Notice: an empty list of allowed hosts disables 'Host' header checks, \
+    //   which otherwise only allow loopback hosts. Vigil is meant to be \
+    //   publicly reachable, and this MCP server only exposes public data.
     let mcp_services = if APP_CONF.server.mcp_server == true {
         Some((StreamableHttpService::builder()
             .service_factory(Arc::new(|| Ok(mcp::Probes::new())))
             .session_manager(Arc::new(LocalSessionManager::default()))
             .stateful_mode(true)
+            .allowed_hosts(Vec::new())
             .sse_keep_alive(MCP_SSE_KEEPALIVE_SECONDS)
             .build(),))
     } else {
