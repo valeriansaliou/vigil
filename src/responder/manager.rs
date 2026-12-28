@@ -43,7 +43,9 @@ pub fn run() {
         .unwrap()
         .into();
 
-    let tera = Tera::new(&templates).unwrap();
+    let mut tera = Tera::new();
+
+    tera.load_from_glob(&templates).unwrap();
 
     // Prepare authentication middlewares
     let (middleware_reporter_auth, middleware_manager_auth) = (

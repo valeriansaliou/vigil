@@ -43,7 +43,7 @@ async fn index(tera: Data<Tera>) -> HttpResponse {
     };
     let render = tera.render(
         "index.tera",
-        &tera::Context::from_serialize(context).unwrap(),
+        &tera::Context::from_serialize(&context).unwrap(),
     );
     if let Ok(s) = render {
         HttpResponse::Ok().content_type("text/html").body(s)

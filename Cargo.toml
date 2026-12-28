@@ -24,7 +24,7 @@ lazy_static = "1.4"
 time = { version = "0.3", features = ["formatting"] }
 serde = "1.0"
 serde_derive = "1.0"
-toml = "0.9"
+toml = "1.2"
 envsubst = "0.2"
 uuid = { version = "1.1", features = ["v4", "fast-rng"], default-features = false }
 regex = "1.6"
@@ -35,14 +35,14 @@ http-serde = "2.1"
 indexmap = { version = "2.11", features = ["serde"] }
 actix-web = "4.3"
 actix-files = "0.7"
-actix-web-httpauth = "0.8"
+actix-web-httpauth = "0.9"
 rmcp = { version = "3.17", features = ["macros", "server"], default-features = false }
 rmcp-actix-web = { version = "0.13", features = ["transport-streamable-http"], default-features = false }
-tera = { version = "1.19", default-features = false }
+tera = { version = "2.4", features = ["glob_fs", "preserve_order"], default-features = false }
 native-tls = { version = "0.2", features = ["vendored"] }
-openssl-probe = "0.1"
-reqwest = { version = "0.12", features = ["native-tls-vendored", "gzip", "blocking", "json"], default-features = false }
-ping = "0.7"
+openssl-probe = "0.2"
+reqwest = { version = "0.13", features = ["native-tls-vendored", "gzip", "blocking", "json", "form"], default-features = false }
+ping = "0.10"
 ssh2 = "0.9"
 run_script = "0.11"
 lettre = { version = "0.11", features = ["smtp-transport", "native-tls", "hostname", "builder"], default-features = false, optional = true }

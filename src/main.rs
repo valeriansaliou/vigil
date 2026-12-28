@@ -143,7 +143,7 @@ fn ensure_states() {
 fn main() {
     // Ensure OpenSSL root chain is found on current environment
     unsafe {
-        openssl_probe::init_openssl_env_vars();
+        openssl_probe::try_init_openssl_env_vars();
     }
 
     // Initialize shared logger
