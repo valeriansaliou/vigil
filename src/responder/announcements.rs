@@ -7,17 +7,18 @@
 use std::sync::Arc;
 use std::sync::RwLock;
 use time;
-use time::format_description::FormatItem;
+use time::format_description::FormatDescriptionV3;
 
 lazy_static! {
     pub static ref STORE: Arc<RwLock<Store>> = Arc::new(RwLock::new(Store {
         announcements: Vec::new(),
     }));
-    pub static ref DATE_NOW_FORMATTER: Vec<FormatItem<'static>> = time::format_description::parse(
-        "[day padding:none] [month repr:short] [year], \
+    pub static ref DATE_NOW_FORMATTER: FormatDescriptionV3<'static> =
+        time::format_description::parse_borrowed::<3>(
+            "[day padding:none] [month repr:short] [year], \
         [hour]:[minute]:[second] UTC[offset_hour sign:mandatory]:[offset_minute]"
-    )
-    .expect("invalid time format");
+        )
+        .expect("invalid time format");
 }
 
 pub struct Store {

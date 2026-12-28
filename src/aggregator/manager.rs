@@ -8,7 +8,7 @@ use std::iter::FromIterator;
 use std::thread;
 use std::time::{Duration, SystemTime};
 use time;
-use time::format_description::FormatItem;
+use time::format_description::FormatDescriptionV3;
 
 use crate::config::config::ConfigNotifyReminderBackoffFunction;
 use crate::notifier::generic::Notification;
@@ -51,10 +51,11 @@ use crate::notifier::webex::WebExNotifier;
 use crate::notifier::webhook::WebHookNotifier;
 
 lazy_static! {
-    static ref TIME_NOW_FORMATTER: Vec<FormatItem<'static>> = time::format_description::parse(
-        "[hour]:[minute]:[second] UTC[offset_hour sign:mandatory]:[offset_minute]"
-    )
-    .expect("invalid time format");
+    static ref TIME_NOW_FORMATTER: FormatDescriptionV3<'static> =
+        time::format_description::parse_borrowed::<3>(
+            "[hour]:[minute]:[second] UTC[offset_hour sign:mandatory]:[offset_minute]"
+        )
+        .expect("invalid time format");
 }
 
 const AGGREGATE_INTERVAL_SECONDS: u64 = 10;
