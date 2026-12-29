@@ -15,6 +15,7 @@ use super::announcements::{
     Announcement, DATE_NOW_FORMATTER as ANNOUNCEMENTS_DATE_NOW_FORMATTER,
     STORE as ANNOUNCEMENTS_STORE,
 };
+use super::assets::open as open_asset;
 use super::context::{IndexContext, INDEX_CONFIG, INDEX_ENVIRONMENT};
 use super::payload::{
     ManagerAnnouncementInsertRequestPayload, ManagerAnnouncementInsertResponsePayload,
@@ -72,14 +73,11 @@ async fn badge(kind: web::Path<String>) -> Option<NamedFile> {
     // Notice acquire lock in a block to release it ASAP (ie. before OS access to file)
     let status = { &PROBER_STORE.read().unwrap().states.status.as_str() };
 
-    if let Ok(badge_file) = NamedFile::open(
-        APP_CONF
-            .assets
-            .path
-            .join("images")
-            .join("badges")
-            .join(format!("{}-{}-default.svg", kind, status)),
-    ) {
+    if let Some(badge_file) = open_asset(&[
+        "images",
+        "badges",
+        &format!("{}-{}-default.svg", kind, status),
+    ]) {
         // Return badge file without 'Last-Modified' HTTP header, which would otherwise hold the \
         //   date the actual badge image file was last modified, which is not what we want there, \
         //   as it would make browsers believe they can use a previous cache they hold, on a \
@@ -101,7 +99,7 @@ async fn assets_fonts(path: web::Path<(String, String)>) -> Option<NamedFile> {
 
     let (folder, file) = (info.0, info.1);
 
-    NamedFile::open(APP_CONF.assets.path.join("fonts").join(folder).join(file)).ok()
+    open_asset(&["fonts", &folder, &file])
 }
 
 #[get("/assets/images/{folder}/{file}")]
@@ -111,25 +109,17 @@ async fn assets_images(path: web::Path<(String, String)>) -> Option<NamedFile> {
 
     let (folder, file) = (info.0, info.1);
 
-    NamedFile::open(APP_CONF.assets.path.join("images").join(folder).join(file)).ok()
+    open_asset(&["images", &folder, &file])
 }
 
 #[get("/assets/stylesheets/{file}")]
 async fn assets_stylesheets(file: web::Path<String>) -> Option<NamedFile> {
-    NamedFile::open(
-        APP_CONF
-            .assets
-            .path
-            .join("stylesheets")
-            .join(file.into_inner()),
-    )
-    .ok()
+    open_asset(&["stylesheets", &file])
 }
 
 #[get("/assets/javascripts/{file}")]
 async fn assets_javascripts(file: web::Path<String>) -> Option<NamedFile> {
-    let file = file.into_inner();
-    NamedFile::open(APP_CONF.assets.path.join("javascripts").join(file)).ok()
+    open_asset(&["javascripts", &file])
 }
 
 // Notice: reporter report route is managed in manager due to authentication needs
