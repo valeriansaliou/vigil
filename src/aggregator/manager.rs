@@ -111,8 +111,9 @@ fn scan_and_bump_states() -> Option<BumpedStates> {
                                 SystemTime::now().duration_since(replica_report.time)
                             {
                                 if duration_since_report
-                                    >= (replica_report.interval
-                                        + Duration::from_secs(APP_CONF.metrics.push_delay_dead))
+                                    >= replica_report.interval.saturating_add(Duration::from_secs(
+                                        APP_CONF.metrics.push_delay_dead,
+                                    ))
                                 {
                                     debug!(
                                         "replica: {}:{}:{} is dead because it didnt report in a while",
@@ -163,8 +164,9 @@ fn scan_and_bump_states() -> Option<BumpedStates> {
                                 SystemTime::now().duration_since(replica_report.time)
                             {
                                 if duration_since_report
-                                    >= (replica_report.interval
-                                        + Duration::from_secs(APP_CONF.metrics.local_delay_dead))
+                                    >= replica_report.interval.saturating_add(Duration::from_secs(
+                                        APP_CONF.metrics.local_delay_dead,
+                                    ))
                                 {
                                     debug!(
                                         "replica: {}:{}:{} is dead because it didnt report in a while",
