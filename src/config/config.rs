@@ -128,6 +128,9 @@ pub struct ConfigNotify {
     #[cfg(feature = "notifier-email")]
     pub email: Option<ConfigNotifyEmail>,
 
+    #[cfg(feature = "notifier-mailkite")]
+    pub mailkite: Option<ConfigNotifyMailKite>,
+
     #[cfg(feature = "notifier-twilio")]
     pub twilio: Option<ConfigNotifyTwilio>,
 
@@ -209,6 +212,17 @@ pub struct ConfigNotifyEmail {
 
     #[serde(default = "defaults::notify_email_smtp_encrypt")]
     pub smtp_encrypt: bool,
+
+    #[serde(default = "defaults::notify_generic_reminders_only")]
+    pub reminders_only: bool,
+}
+
+#[cfg(feature = "notifier-mailkite")]
+#[derive(Deserialize)]
+pub struct ConfigNotifyMailKite {
+    pub api_key: String,
+    pub from: String,
+    pub to: String,
 
     #[serde(default = "defaults::notify_generic_reminders_only")]
     pub reminders_only: bool,

@@ -20,6 +20,9 @@ use crate::APP_CONF;
 #[cfg(feature = "notifier-email")]
 use crate::notifier::email::EmailNotifier;
 
+#[cfg(feature = "notifier-mailkite")]
+use crate::notifier::mailkite::MailKiteNotifier;
+
 #[cfg(feature = "notifier-twilio")]
 use crate::notifier::twilio::TwilioNotifier;
 
@@ -417,6 +420,9 @@ fn notify(bumped_states: &BumpedStates) {
     if let Some(ref notify) = APP_CONF.notify {
         #[cfg(feature = "notifier-email")]
         Notification::dispatch::<EmailNotifier>(notify, &notification).ok();
+
+        #[cfg(feature = "notifier-mailkite")]
+        Notification::dispatch::<MailKiteNotifier>(notify, &notification).ok();
 
         #[cfg(feature = "notifier-twilio")]
         Notification::dispatch::<TwilioNotifier>(notify, &notification).ok();

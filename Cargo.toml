@@ -49,8 +49,9 @@ lettre = { version = "0.11", features = ["smtp-transport", "native-tls", "hostna
 libstrophe = { version = "0.20", optional = true }
 
 [features]
-default = ["notifier-email", "notifier-twilio", "notifier-slack", "notifier-zulip", "notifier-telegram", "notifier-pushover", "notifier-gotify", "notifier-matrix", "notifier-webex", "notifier-webhook"]
+default = ["notifier-email", "notifier-mailkite", "notifier-twilio", "notifier-slack", "notifier-zulip", "notifier-telegram", "notifier-pushover", "notifier-gotify", "notifier-matrix", "notifier-webex", "notifier-webhook"]
 notifier-email = ["lettre"]
+notifier-mailkite = []
 notifier-twilio = []
 notifier-slack = []
 notifier-zulip = []

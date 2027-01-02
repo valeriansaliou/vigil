@@ -9,6 +9,9 @@ pub mod generic;
 #[cfg(feature = "notifier-email")]
 pub mod email;
 
+#[cfg(feature = "notifier-mailkite")]
+pub mod mailkite;
+
 #[cfg(feature = "notifier-twilio")]
 pub mod twilio;
 
