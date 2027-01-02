@@ -261,6 +261,15 @@ You can also use environment variables with string interpolation in your configu
 * `smtp_encrypt` (type: _boolean_, allowed: `true`, `false`, default: `true`) — Whether to encrypt SMTP connection with `STARTTLS` or not
 * `reminders_only` (type: _boolean_, allowed: `true`, `false`, default: `false`) — Whether to send emails only for downtime reminders or everytime
 
+**[notify.mailkite]**
+
+_Notice: this notifier sends email through the [MailKite](https://mailkite.dev) HTTP API (`POST https://api.mailkite.dev/v1/send`), so no SMTP server or credentials are required. Verify your sending domain in MailKite before sending alerts._
+
+* `api_key` (type: _string_, allowed: any string, no default) — MailKite API key
+* `from` (type: _string_, allowed: email address, no default) — Sender address (eg. `Vigil <alerts@example.com>`); its domain must be verified in MailKite
+* `to` (type: _string_, allowed: email address, no default) — Email address to which to send alerts
+* `reminders_only` (type: _boolean_, allowed: `true`, `false`, default: `false`) — Whether to send emails only for downtime reminders or everytime
+
 **[notify.twilio]**
 
 * `to` (type: _array[string]_, allowed: phone numbers, no default) — List of phone numbers to which to send text messages
